@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Abhidhamma in Daily Life</title>
+<meta name="claude:search" content="Ask questions about Nina van Gorkom's book Abhidhamma in Daily Life and get answers drawn only from its text, each sentence cited to the passages shown beside it. The page searches the whole book, glossary and notes in the browser, then Claude writes the answer. A question box on a deep maroon band, like a reference desk or study companion for a Buddhist text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#150a0c);--ink:light-dark(#2a1316,#f3e8e3);--mute:light-dark(#6e555a,#bea6a1);
+ --line:light-dark(#ebe1db,#38211f);--card:light-dark(#f8f4f1,#1f100f);--band:light-dark(#6b1d24,#3a0e14);--band2:light-dark(#57161d,#2c0a0f);
+ --saf:#f2a51a;--safink:light-dark(#9a5a00,#f6c453);--mark:light-dark(#fde7b8,#5a3a0c);--hot:light-dark(#fff4da,#33200c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+code{overflow-wrap:anywhere}
+
+/* band */
+.band{background:var(--band);color:#fbeee8;padding:38px 0 26px;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;right:-140px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#f2a51a2e 0%,#f2a51a00 65%);pointer-events:none}
+.band .wrap{position:relative}
+.band h1{font-size:clamp(32px,4.6vw,48px);color:#fff}
+.plat{position:absolute;top:-24px;right:20px;display:flex;gap:8px;align-items:center;--claude-color:#fff;--claude-background:#ffffff1f;--claude-radius:999px;--claude-font-family:Inter,sans-serif}
+@media(max-width:700px){.plat{position:static;justify-content:flex-end;margin:-20px 0 12px}.plat:not(:has(:not([hidden]))){display:none}}
+.sub{margin:10px 0 22px;max-width:62ch;color:#f1d4c9;font-size:17px}
+.sub em{font-family:Spectral,serif;font-size:1.06em;color:#fff}
+form{display:flex;gap:10px;align-items:stretch;background:#fff;border-radius:18px;padding:8px;box-shadow:0 18px 50px #2a05084d;max-width:900px}
+:root[data-theme=dark] form{background:#24110f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) form{background:#24110f}}
+textarea{flex:1;border:0;background:transparent;resize:none;padding:12px 12px;font-size:18px;line-height:1.4;min-height:52px;max-height:180px;color:var(--ink)}
+textarea:focus{outline:none}
+textarea::placeholder{color:var(--mute)}
+form:focus-within{box-shadow:0 18px 50px #2a05084d,0 0 0 3px var(--saf)}
+.go{flex:none;align-self:flex-end;min-height:52px;min-width:96px;padding:0 22px;border:0;border-radius:13px;background:var(--saf);color:#2a1215;font-weight:600;font-size:17px}
+.go:hover{background:#ffb733}
+.go:disabled{opacity:.55;cursor:default}
+.status{margin-top:12px;font-size:14px;color:#e8c5b9;min-height:22px}
+.status b{color:#fff;font-weight:600}
+.sugs{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>span{font-size:13px;color:#e0bcb0;margin-right:4px}
+.chip{border:1px solid #ffffff3d;background:#ffffff12;color:#fff;border-radius:999px;padding:4px 14px;min-height:44px;font-size:14px;text-align:left;line-height:1.25}
+.chip:hover{background:#ffffff26;border-color:#ffffff80}
+.chip.bk{font-family:Spectral,serif;font-size:15px;font-style:italic}
+.chip small{color:#f2c9bb;font-style:normal;font-family:Inter,sans-serif;font-size:12px;margin-left:6px}
+.shuf{border:0;background:transparent;color:#f6c453;min-height:44px;padding:0 8px;font-size:14px}
+.shuf:hover{text-decoration:underline}
+
+/* thread */
+main{padding:30px 20px 40px}
+.qa{padding:26px 0 34px;border-bottom:1px solid var(--line)}
+.qa:last-child{border-bottom:0}
+.qh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.qh h2{font-size:clamp(24px,3vw,32px);flex:1 1 300px}
+.tag{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media(min-width:980px){.cols{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px}}
+.ans .body{font-size:17px;line-height:1.7;max-width:68ch}
+@media(min-width:980px){.ans{align-self:start}.ans.stick{position:sticky;top:20px}}
+.ans .body p{margin:0 0 14px}
+.ans .body ul,.ans .body ol{margin:0 0 14px;padding-left:22px}
+.ans .body li{margin-bottom:6px}
+.ans .body strong{font-weight:600}
+.cite{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;margin:0 1px;border:0;border-radius:6px;background:var(--mark);color:var(--ink);font:600 12px Inter,sans-serif;vertical-align:2px;line-height:1}
+.cite:hover{background:var(--saf);color:#2a1215}
+.think{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:16px;min-height:44px}
+.dots{display:inline-flex;gap:5px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--saf);animation:b 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:none}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:14px}
+.btn:hover{border-color:var(--saf)}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:62ch}
+.note.warn{color:light-dark(#9b2c12,#ff9c80)}
+.srcs h3{font:600 13px Inter,sans-serif;color:var(--mute);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px;transition:background .4s,border-color .4s}
+.card.hot{background:var(--hot);border-color:var(--saf)}
+.cm{display:flex;gap:10px;align-items:baseline;font-size:13px;color:var(--mute)}
+.cm b{flex:none;display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:var(--mark);color:var(--ink);font-size:12px}
+.cm span{line-height:1.3}
+.cm strong{color:var(--ink);font-weight:500}
+.ct{margin:8px 0 4px;font:400 16px/1.6 Spectral,Georgia,serif;white-space:pre-line}
+.ct.clip{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ct mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.ctx{font:400 15px/1.6 Spectral,Georgia,serif;color:var(--mute);white-space:pre-line;margin:6px 0;padding-left:12px;border-left:2px solid var(--line)}
+.ca{display:flex;gap:4px;flex-wrap:wrap}
+.ca button{border:0;background:transparent;color:var(--safink);font-size:13px;min-height:36px;padding:0 6px}
+.ca button:hover{text-decoration:underline}
+.empty{color:var(--mute);font-size:15px}
+.clear{display:block;margin:10px auto 0}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--mute)}
+footer p{margin:0 0 6px;max-width:90ch}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="plat"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></div>
+  <h1>Ask Abhidhamma in Daily Life</h1>
+  <p class="sub">Answers drawn only from Nina van Gorkom's <em>Abhidhamma in Daily Life</em>, with every passage they rest on shown beside them.</p>
+  <form id="f" autocomplete="off">
+   <label for="q" class="sr" style="position:absolute;left:-9999px">Your question</label>
+   <textarea id="q" rows="1" placeholder="Ask about citta, kamma, anger, meditation, death…"></textarea>
+   <button class="go" id="go" type="submit">Ask</button>
+  </form>
+  <div class="status" id="st" aria-live="polite">Loading the book…</div>
+  <div class="sugs">
+   <div class="row" id="s1"><span>Try</span></div>
+   <div class="row" id="s2"><span>The book's own study questions</span></div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap" id="thread">
+ <article class="qa" id="ex">
+  <div class="qh"><h2>What is citta?</h2><span class="tag">Example answer, written from the cited passages</span></div>
+  <div class="cols">
+   <section class="ans"><div class="body">
+    <p><strong>Citta</strong> is consciousness: the book's word for the moment of mind that “knows or experiences something” <button class="cite" data-n="1">1</button>. It is nāma, a mental phenomenon, unlike rūpa, which “does not experience anything” <button class="cite" data-n="2">2</button>.</p>
+    <p>Its function is simply to cognize an object; the book calls citta the “chief in knowing” <button class="cite" data-n="3">3</button>. Seeing has what is visible as its object, hearing has sound, and the citta that thinks has whatever it thinks of <button class="cite" data-n="3">3</button>. Citta never arises alone: mental factors, cetasikas, such as feeling, aversion or wisdom arise and fall away together with it <button class="cite" data-n="3">3</button>.</p>
+    <p>Only one citta arises at a time, and each falls away immediately to be succeeded by the next, so fast that seeing and hearing seem to happen at once <button class="cite" data-n="4">4</button>. There is no moment without citta, “even when we are sound asleep” <button class="cite" data-n="4">4</button>.</p>
+    <p>This is why it matters in daily life: what we take for a “self” who sees, hears and thinks is only nāma and rūpa arising and falling away <button class="cite" data-n="2">2</button><button class="cite" data-n="5">5</button>.</p>
+   </div></section>
+   <aside class="srcs"><h3><span>From the book</span><span>5 passages</span></h3><ol class="cards" id="exsrc"><li class="empty">Loading the passages…</li></ol></aside>
+  </div>
+ </article>
+</main>
+
+<footer><div class="wrap">
+ <p>Text: <em>Abhidhamma in Daily Life</em> by Nina van Gorkom (Zolag, 2015), shared under Creative Commons Attribution-No Derivative Works 3.0. The passages here are the book's own words, unchanged.</p>
+ <p>Answers are written by Claude from the passages shown, on your own Claude account, and can be wrong. Check them against the passages. Your recent questions are kept only in this browser.</p>
+</div></footer>
+
+<script type="application/json" id="meta">{"chapters":[{"f":"preface","t":"Preface","l":"Preface"},{"f":"paramattha","t":"The Four Paramattha Dhammas","l":"Ch. 1"},{"f":"khandhas","t":"The Five Khandhas","l":"Ch. 2"},{"f":"citta","t":"Different Aspects of Citta","l":"Ch. 3"},{"f":"lobha","t":"The Characteristic of Lobha","l":"Ch. 4"},{"f":"degreesof_lobha","t":"Different Degrees of Lobha","l":"Ch. 5"},{"f":"dosa","t":"The Characteristic of Dosa","l":"Ch. 6"},{"f":"ignorance","t":"Ignorance","l":"Ch. 7"},{"f":"ahetukacittas","t":"Ahetuka Cittas (Rootless Cittas)","l":"Ch. 8"},{"f":"unknownahetuka_cittas","t":"Ahetuka Cittas which are Unknown in Daily Life","l":"Ch. 9"},{"f":"firstcitta","t":"The First Citta in Life","l":"Ch. 10"},{"f":"rebirth-consciousness","t":"Different Types of Rebirth-Consciousness","l":"Ch. 11"},{"f":"bhavanga","t":"The Function of Bhavanga (Life-Continuum)","l":"Ch. 12"},{"f":"functionsof_citta","t":"Functions of Citta","l":"Ch. 13"},{"f":"javana","t":"The Function of Javana","l":"Ch. 14"},{"f":"tadarammanacuti","t":"The Functions of Tadārammaṇa and Cuti","l":"Ch. 15"},{"f":"objectsdoors","t":"Objects and Doors","l":"Ch. 16"},{"f":"doorsphysical_bases","t":"Doors and Physical Bases of Citta","l":"Ch. 17"},{"f":"elements","t":"Elements","l":"Ch. 18"},{"f":"sobhana","t":"The Sobhana Cittas in our Life","l":"Ch. 19"},{"f":"planes","t":"Planes of Existence","l":"Ch. 20"},{"f":"samatha","t":"Samatha","l":"Ch. 21"},{"f":"jhanacittas","t":"Jhānacittas","l":"Ch. 22"},{"f":"lokuttara","t":"Lokuttara Cittas","l":"Ch. 23"},{"f":"enlightenment","t":"Enlightenment","l":"Ch. 24"},{"f":"glossary","t":"Glossary","l":"Glossary"},{"f":"footnotes","t":"Footnotes","l":"Notes"}],"questions":[{"c":1,"q":"What is the difference between nāma and rūpa?"},{"c":1,"q":"What is the difference between citta and cetasika?"},{"c":1,"q":"Do cetasikas experience an object?"},{"c":1,"q":"Is there more than one cetasika arising together with the citta?"},{"c":1,"q":"Can nibbāna experience an object?"},{"c":1,"q":"Is nibbāna a “self”?"},{"c":2,"q":"Which paramattha dhammas are nāma?"},{"c":2,"q":"Which paramattha dhammas are saṅkhāra dhamma (conditioned realities)?"},{"c":2,"q":"Which paramattha dhamma is the unconditioned reality?"},{"c":2,"q":"Which saṅkhāra dhammas are nāma?"},{"c":2,"q":"Are all cetasikas saṅkhārakkhandha?"},{"c":2,"q":"Is vedanā cetasika (feeling) a khandha?"},{"c":2,"q":"Is saññā cetasika (remembrance or perception) a khandha?"},{"c":2,"q":"Is painful bodily feeling vipāka?"},{"c":2,"q":"Is unhappy mental feeling vipāka?"},{"c":2,"q":"Which khandhas are nāma?"},{"c":2,"q":"Is seeing-consciousness a khandha?"},{"c":2,"q":"Is the concept “human being” a khandha?"},{"c":2,"q":"Is sound a khandha?"},{"c":2,"q":"Which paramattha dhammas are khandha?"},{"c":3,"q":"People are born into different circumstances: some are born rich, others are born poor. What is the cause of this?"},{"c":3,"q":"People behave differently: some are stingy, others are generous. By what is this conditioned?"},{"c":3,"q":"Each citta which arises falls away completely. How is it possible that defilements can be accumulated?"},{"c":4,"q":"When there is lobha is there always pleasant feeling, somanassa, as well?"},{"c":4,"q":"Does diṭṭhi, wrong view, arise only with lobha-mūla-citta?"},{"c":4,"q":"How many types of lobha-mūla-citta are there? Why is it useful to know this?"},{"c":5,"q":"When the objective is not dāna (generosity), sīla (morality) or bhāvanā (mental development), can talking be done with kusala citta?"},{"c":5,"q":"Which cetasika is kamma?"},{"c":5,"q":"Which are the ten akusala kamma-pathas?"},{"c":5,"q":"Are all kinds of wrong view, diṭṭhi, akusala kamma-patha?"},{"c":5,"q":"Why does attachment always lead to sorrow?"},{"c":5,"q":"Who has eradicated all kinds of lobha?"},{"c":6,"q":"Why is lobha a condition for dosa?"},{"c":6,"q":"Is there akusala kamma-patha through the mind performed with dosa-mūla-citta?"},{"c":7,"q":"What is ignorance? Why should it be eradicated?"},{"c":7,"q":"How can it be eradicated?"},{"c":7,"q":"When there is doubt (vicikicchā) about realities, is there moha as well?"},{"c":7,"q":"On account of experiences through which doors can moha arise?"},{"c":8,"q":"Which are the six hetus (roots)?"},{"c":8,"q":"When there is seeing it may be kusala vipāka or akusala vipāka. Are there hetus accompanying seeing-consciousness?"},{"c":9,"q":"What is kiriyacitta?"},{"c":9,"q":"When we smile, is it always motivated by lobha, attachment?"},{"c":9,"q":"Can akusala cittas and kusala cittas arise in a sense-door process?"},{"c":10,"q":"How many functions of citta are there in all?"},{"c":10,"q":"The four classes, jātis, of citta are: akusala, kusala, vipāka and kiriya. Of which jāti is the paṭisandhi-citta?"},{"c":10,"q":"Is birth as a human being always the result of kusala kamma?"},{"c":10,"q":"When does human life start?"},{"c":10,"q":"Why is birth sorrow (dukkha)?"},{"c":11,"q":"Can the paṭisandhi-citta be ahetuka?"},{"c":11,"q":"How many types of paṭisandhi-citta are there?"},{"c":11,"q":"How many types of paṭisandhi-citta are akusala vipāka?"},{"c":11,"q":"When the paṭisandhi-citta is accompanied by wisdom, by which factor is this conditioned?"},{"c":12,"q":"At which moments do bhavanga-cittas arise?"},{"c":12,"q":"When did the first bhavanga-citta in life arise?"},{"c":12,"q":"Can bhavanga-citta be ahetuka?"},{"c":12,"q":"Can bhavanga-citta be accompanied by wisdom?"},{"c":13,"q":"Which citta in the mind-door process precedes the kusala cittas or akusala cittas arising in that process? What is its function?"},{"c":13,"q":"Is the citta which in the mind-door process precedes the kusala cittas or akusala cittas the first citta in that process experiencing the object?"},{"c":13,"q":"Can this citta be accompanied by wisdom?"},{"c":13,"q":"Sound is experienced through the ear-door and through the mind-door. Has the sound fallen away when it is experienced through the mind-door?"},{"c":13,"q":"How many types of citta can perform the function of adverting to the object, āvajjana ?"},{"c":14,"q":"Are there vipākacittas which can perform the function of javana?"},{"c":15,"q":"Why can tadārammaṇa-citta not arise in the rūpa-brahma planes and in the arūpa-brahma planes?"},{"c":15,"q":"By how many types of citta can the function of cuti (dying) be performed?"},{"c":16,"q":"Through which doors can motion be experienced?"},{"c":16,"q":"Through which door can bodysense be experienced?"},{"c":16,"q":"What class of ārammaṇa (object) is cohesion?"},{"c":16,"q":"What class of ārammaṇa is lobha-mūla-citta (citta rooted in attachment)?"},{"c":16,"q":"Through which door can lobha-mūla-citta be experienced?"},{"c":16,"q":"Through which doors can lobha-mūla-citta experience an object?"},{"c":16,"q":"What class of ārammaṇa is cold?"},{"c":16,"q":"What class of ārammaṇa is painful bodily feeling?"},{"c":16,"q":"What class of ārammaṇa is unpleasant mental feeling?"},{"c":16,"q":"What class of ārammaṇa is paññā (wisdom)?"},{"c":16,"q":"Is the word “peace” an ārammaṇa? If so, what class?"},{"c":16,"q":"How many doors are rūpa and how many nāma?"},{"c":16,"q":"Can visible object be experienced through the mind-door?"},{"c":16,"q":"Through how many doors does citta know dhammārammaṇa?"},{"c":16,"q":"How many classes of ārammaṇa are known through the mind-door?"},{"c":17,"q":"Can citta know an object, ārammaṇa, without being dependent on any doorway?"},{"c":17,"q":"Through how many doors can citta know an ārammaṇa?"},{"c":17,"q":"Through how many doors does the five-door-adverting-consciousness (pañca-dvārāvajjana-citta) experience an object?"},{"c":17,"q":"Through how many doors does mind-door-adverting-consciousness mano-dvārāvajjana-citta) experience an object?"},{"c":17,"q":"Through how many doors does hearing-consciousness (sota-viññāṇa) experience an object?"},{"c":17,"q":"Through how many doors does santīraṇa-citta perform the function of investigating, santīraṇa?"},{"c":17,"q":"Does santīraṇa-citta perform the function of paṭisandhi in dependence on a doorway?"},{"c":17,"q":"Of how many cittas is the eye-base (cakkhu-vatthu) the place of origin?"},{"c":17,"q":"Can the earsense (sotappasāda-rūpa) be door, dvāra, or base, vatthu, or both?"},{"c":17,"q":"What are the respective functions of dvāra and vatthu?"},{"c":18,"q":"When realities are classified as eighteen elements, what element is cetasika?"},{"c":18,"q":"Which paramattha dhammas are viññāṇa-dhātu (consciousness-element)?"},{"c":18,"q":"Is mind-consciousness-element (mano-viññāṇa-dhātu) included in viññāṇa-dhātu?"},{"c":18,"q":"Through how many doors can mind-element (mano-dhātu) experience an object?"},{"c":18,"q":"Why is also nibbāna an element?"},{"c":19,"q":"Which cittas are ahetuka (without hetu)? Are they always asobhana?"},{"c":19,"q":"Do arahats have asobhana cittas?"},{"c":19,"q":"Why is the jhānacitta not kāmāvacara citta?"},{"c":19,"q":"Are mahā-kusala cittas always accompanied by somanassa (pleasant feeling)?"},{"c":19,"q":"Can vipākacitta be sobhana citta?"},{"c":19,"q":"Can kiriyacitta be sobhana citta?"},{"c":19,"q":"Why has the arahat mahā-kiriyacittas instead of mahā-kusala cittas?"},{"c":19,"q":"How many types of kāmāvacara cittas are there?"},{"c":20,"q":"Why do the Buddha’s teachings speak about hell?"},{"c":20,"q":"What is a plane of existence?"},{"c":20,"q":"What is the difference between “plane of citta” and “plane of existence”?"},{"c":20,"q":"The human plane is a sensuous plane of existence. Are there in the human plane only cittas which are kāmāvacara cittas (cittas of the sensuous plane of citta)?"},{"c":20,"q":"The rūpa-brahma planes are not sensuous planes of existence. Can there be kāmāvacara cittas in the rūpa-brahma planes? If so, all types?"},{"c":21,"q":"Which paramattha dhamma are the jhāna-factors?"},{"c":21,"q":"Which khandha is the jhāna-factor which is pīti (rapture)?"},{"c":21,"q":"Which khandha is the jhāna-factor which is sukha (happy feeling)?"},{"c":21,"q":"When seeing now, is there ekaggatā cetasika? What is ts function?"},{"c":21,"q":"What is the function of ekaggatā cetasika which arises with the jhāna-citta? What is its object?"},{"c":21,"q":"Why is mindfulness of breathing one of the most difficult subjects of meditation?"},{"c":21,"q":"What is the difference between sammā-sati (right mindfulness) in samatha and sammā-sati in vipassanā? What are their respective objects of awareness?"},{"c":21,"q":"If one only develops samatha and not vipassanā, why can the hindrances not be eradicated?"},{"c":22,"q":"What is the advantage of arūpa-jhāna, compared to rūpa-jhāna?"},{"c":22,"q":"What is the difference between the fourth stage of arūpa-jhāna, the “Sphere of neither perception nor non-perception”, and “cessation”?"},{"c":22,"q":"Can anybody who has developed the fourth stage of arūpa-jhāna attain cessation?"},{"c":22,"q":"What is the purpose of the “supernormal powers” (abhiññās)?"},{"c":22,"q":"When six abhiññās are mentioned, which of those is the greatest?"},{"c":22,"q":"What benefit is there for those who develop both jhāna and vipassanā and attain enlightenment?"},{"c":22,"q":"What is the object of citta at the moment of jhāna?"},{"c":22,"q":"Through which door can the jhānacitta experience an object?"},{"c":22,"q":"What is the object of lokuttara jhānacitta?"}],"bytes":516221}</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const META=JSON.parse($('meta').textContent);
+const CH=META.chapters,GL=CH.findIndex(c=>c.f==='glossary'),NT=CH.findIndex(c=>c.f==='footnotes');
+const DATA_V=String(META.bytes);
+let P=null,IDX=null,sample=null,sampleState='pending';
+const thread=[];let seq=0;
+
+/* ---------- text tools ---------- */
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const STOP=new Set('a an and are as at be been being but by can could did do does doing for from had has have having he her hers him his how i if in into is it its itself just me more most my no nor not of on once only or other our out over own same she should so some such than that the their them then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours about above after again against all also am any because before below between both down during each few further here off s t don ever tell explain mean means meaning according book abhidhamma daily life nina gorkom van say says said difference differences different differ between compare comparison similar same happen happens happened way ways kind kinds hard difficult easy really actually thing things something people deal handle cope get go make'.split(' '));
+function stem(w){
+ if(w.length<=3)return w;
+ if(w.endsWith('ies')&&w.length>4)w=w.slice(0,-3)+'y';
+ else if(w.endsWith('sses'))w=w.slice(0,-2);
+ else if(/(sh|ch|x|z)es$/.test(w)&&w.length>4)w=w.slice(0,-2);
+ else if(w.endsWith('s')&&!/(ss|us|is)$/.test(w))w=w.slice(0,-1);
+ if(w.endsWith('ness')&&w.length>6)w=w.slice(0,-4);
+ if(w.endsWith('ing')&&w.length>5){w=w.slice(0,-3);if(/([^ls])\1$/.test(w))w=w.slice(0,-1)}
+ else if(w.endsWith('ed')&&w.length>4)w=w.slice(0,-2);
+ return w;
+}
+const toks=s=>(fold(s).match(/[a-z0-9]+/g)||[]);
+const terms=s=>toks(s).filter(w=>!STOP.has(w)&&w.length>1).map(stem);
+const SYN={
+ anger:'dosa aversion',angry:'dosa aversion',hate:'dosa aversion',hatred:'dosa aversion',aversion:'dosa',irritation:'dosa aversion',annoyed:'dosa aversion',irritated:'dosa aversion',fear:'dosa',afraid:'dosa fear',sad:'dosa domanassa sadness',sadness:'dosa domanassa',grief:'dosa domanassa',dislike:'dosa aversion',ill:'dosa',
+ greed:'lobha attachment',desire:'lobha attachment',attachment:'lobha',attached:'lobha attachment',clinging:'lobha clinging',cling:'lobha clinging',craving:'lobha tanha',crave:'lobha tanha',want:'lobha attachment',wish:'lobha',lust:'lobha',like:'lobha attachment',pleasure:'lobha pleasant',enjoy:'lobha pleasant',
+ ignorance:'moha avijja',delusion:'moha',confused:'moha',confusion:'moha',
+ consciousness:'citta',conscious:'citta',mind:'citta nama',mental:'nama cetasika citta',factor:'cetasika',emotion:'cetasika feeling vedana',matter:'rupa',physical:'rupa',body:'rupa kaya bodysense',material:'rupa',
+ nirvana:'nibbana',nibbana:'nibbana unconditioned',enlightenment:'lokuttara sotapanna arahat magga',enlighten:'lokuttara sotapanna arahat',awaken:'lokuttara enlightenment',liberation:'nibbana arahat',freedom:'nibbana arahat',
+ meditation:'samatha vipassana bhavana',meditate:'samatha vipassana bhavana',calm:'samatha tranquillity',tranquillity:'samatha',insight:'vipassana panna',wisdom:'panna amoha understanding',understand:'panna understanding',mindfulness:'sati awareness',mindful:'sati awareness',awareness:'sati',aware:'sati awareness',concentration:'samadhi ekaggata jhana',absorption:'jhana',breath:'anapanasati breathing',breathing:'anapanasati',
+ death:'cuti dying death',die:'cuti dying death',dying:'cuti death',dead:'cuti death',rebirth:'patisandhi rebirth',reborn:'patisandhi rebirth',birth:'patisandhi rebirth',reincarnation:'patisandhi rebirth',karma:'kamma vipaka',kamma:'kamma vipaka',result:'vipaka',deed:'kamma',action:'kamma',luck:'kamma vipaka',fate:'kamma vipaka',
+ self:'atta anatta self concept',soul:'atta self anatta',ego:'self atta',person:'concept self',impermanent:'anicca impermanent',impermanence:'anicca impermanent',suffer:'dukkha',suffering:'dukkha',unsatisfactory:'dukkha',
+ feeling:'vedana feeling',feel:'vedana feeling',pain:'dukkha vedana painful',happiness:'sukha somanassa',happy:'sukha somanassa',joy:'piti somanassa',perception:'sanna',memory:'sanna remember',remember:'sanna',aggregate:'khandha',
+ sense:'dvara door',senses:'dvara door',door:'dvara',see:'seeing cakkhu',sight:'seeing cakkhu visible',hear:'hearing sota',sound:'sota hearing',smell:'ghana smelling',taste:'jivha tasting',touch:'kaya bodysense tangible',think:'thinking vitakka mano',thought:'thinking vitakka mano',
+ sleep:'bhavanga',dream:'bhavanga dream',unconscious:'bhavanga',generosity:'dana alobha generosity',generous:'dana alobha',give:'dana generosity',giving:'dana generosity',morality:'sila',ethics:'sila',precept:'sila',kindness:'metta adosa',kind:'metta adosa',love:'metta',compassion:'karuna',
+ conceit:'mana',pride:'mana conceit',view:'ditthi',doubt:'vicikiccha',jealousy:'issa envy',envy:'issa',stinginess:'macchariya',restlessness:'uddhacca',restless:'uddhacca',worry:'kukkucca uddhacca',regret:'kukkucca',
+ wholesome:'kusala sobhana',good:'kusala',unwholesome:'akusala',bad:'akusala',evil:'akusala',beautiful:'sobhana',root:'hetu mula',rootless:'ahetuka',
+ plane:'bhumi plane existence',heaven:'deva plane',hell:'plane woeful',realm:'plane existence',god:'deva brahma',element:'dhatu',noble:'ariyan',saint:'ariyan arahat',
+ streamwinner:'sotapanna',stream:'sotapanna streamwinner',returner:'sakadagami anagami',process:'vithi process',moment:'citta moment',
+ ultimate:'paramattha',reality:'paramattha dhamma',realities:'paramattha dhamma',real:'paramattha',concept:'pannatti concept',conventional:'concept'
+};
+const SYNS={};for(const k in SYN)SYNS[stem(k)]=SYN[k];
+function expand(q,extra){
+ const W=new Map(),add=(t,w)=>{if(!t)return;if((W.get(t)||0)<w)W.set(t,w)};
+ const base=terms(q);
+ for(const t of base){add(t,1);const s=SYNS[t];if(s)for(const x of terms(s))add(x,.7)}
+ // glossary: a word found in a short definition brings in the Pāli term
+ if(IDX)for(const t of base){if(IDX.pali.has(t))continue;let n=0;for(const g of IDX.gloss){if(n>=2)break;if(g.def.has(t)&&g.def.size<=10){for(const x of g.term)add(x,.45);n++}}}
+ if(extra)for(const t of terms(extra))add(t,.35);
+ return W;
+}
+
+/* ---------- search ---------- */
+function buildIndex(){
+ const N=P.length,post=new Map(),len=new Float32Array(N);let tot=0;
+ P.forEach((p,i)=>{const ts=terms((p.h?p.h+' ':'')+p.t);len[i]=ts.length;tot+=ts.length;const tf=new Map();for(const t of ts)tf.set(t,(tf.get(t)||0)+1);for(const [t,f] of tf){let a=post.get(t);if(!a)post.set(t,a=[]);a.push(i,f)}});
+ const gloss=[];P.forEach((p,i)=>{if(p.c===GL){const k=p.t.indexOf(':');gloss.push({i,term:terms(p.h||p.t.slice(0,k)),def:new Set(terms(p.t.slice(k+1)))})}});
+ const pali=new Set();for(const g of gloss)for(const t of g.term)pali.add(t);
+ IDX={N,post,len,avg:tot/N,gloss,pali,ft:P.map(p=>fold(p.t))};
+}
+function search(q,extra,k=12){
+ const W=expand(q,extra),N=IDX.N,sc=new Float32Array(N),k1=1.35,b=.72;
+ for(const [t,w] of W){const a=IDX.post.get(t);if(!a)continue;const df=a.length/2,idf=Math.log(1+(N-df+.5)/(df+.5));for(let j=0;j<a.length;j+=2){const d=a[j],f=a[j+1];sc[d]+=w*idf*f*(k1+1)/(f+k1*(1-b+b*IDX.len[d]/IDX.avg))}}
+ /* "What is X?": favour passages that say "X is …" */
+ const fq=fold(q).trim().replace(/[?.!\s]+$/,''),dm=fq.match(/^(?:what|who)\s+(?:is|are|was|were)\s+(?:an?\s+|the\s+)?(.{2,40})$/)||fq.match(/^what\s+does\s+(?:an?\s+|the\s+)?(.{2,40}?)\s+mean$/)||fq.match(/^(?:define|meaning of|definition of)\s+(.{2,40})$/);
+ let defRe=null;if(dm){const x=dm[1].replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'\\s+');if(x.length>1)defRe=new RegExp('(^|[.!?:;\u201d"]\\s+|\\n\\s*)'+x+'s?\\s*(\\([^)]{1,60}\\)\\s*)?(is|are|means|refers)\\b')}
+ const order=[];for(let i=0;i<N;i++)if(sc[i]>0){const c=P[i].c;let s=sc[i]*(c===NT?.55:c===GL?.7:1);if(defRe&&c<GL&&defRe.test(IDX.ft[i]))s*=1.8;order.push([i,s])}
+ order.sort((x,y)=>y[1]-x[1]);
+ if(!order.length)return{ids:[],W};
+ /* glossary entries whose headword is named in the question go first */
+ const asked=new Set(terms(q)),pin=IDX.gloss.filter(g=>g.term.length&&g.term.every(t=>asked.has(t))).sort((a,b)=>b.term.length-a.term.length).slice(0,2).map(g=>g.i);
+ const top=order[0][1],out=[...pin],per={};let g=pin.length,n=0;
+ for(const [i,s] of order){if(out.length>=k||s<top*.18)break;if(pin.includes(i))continue;const c=P[i].c;if(c===GL){if(g>=2)continue;g++}else if(c===NT){if(n>=1)continue;n++}else{if((per[c]||0)>=4)continue;per[c]=(per[c]||0)+1}out.push(i)}
+ return{ids:out,W};
+}
+const label=i=>{const p=P[i],c=CH[p.c];return c.f==='glossary'?'Glossary · '+(p.h||''):c.f==='footnotes'?'Notes · '+(p.h||''):c.l+' · '+c.t};
+
+/* ---------- rendering ---------- */
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function highlight(node,text,W){
+ const re=/[A-Za-z\u00c0-\u024f\u1e00-\u1eff0-9]+/g;let last=0,m;
+ while((m=re.exec(text))){const t=stem(fold(m[0]));if(W&&W.has(t)&&!STOP.has(t)&&t.length>2){if(m.index>last)node.append(text.slice(last,m.index));node.append(el('mark',null,m[0]));last=m.index+m[0].length}}
+ if(last<text.length)node.append(text.slice(last));
+}
+function card(i,n,W,qid){
+ const li=el('li','card');li.id=qid+'-s'+n;li.dataset.i=i;
+ const m=el('div','cm');m.append(el('b',null,String(n)));const sp=el('span');const lab=label(i);const k=lab.indexOf(' · ');const st=el('strong',null,lab.slice(0,k));sp.append(st,lab.slice(k));m.append(sp);li.append(m);
+ const before=el('div','ctx');before.hidden=true;li.append(before);
+ const t=el('p','ct clip');highlight(t,P[i].t,W);li.append(t);
+ const after=el('div','ctx');after.hidden=true;li.append(after);
+ const a=el('div','ca'),more=el('button',null,'Read all'),ctx=el('button',null,'Show surrounding text');more.type=ctx.type='button';
+ more.onclick=()=>{const c=t.classList.toggle('clip');more.textContent=c?'Read all':'Show less'};
+ const prev=P[i-1]&&P[i-1].c===P[i].c&&P[i].c!==GL?i-1:-1,next=P[i+1]&&P[i+1].c===P[i].c&&P[i].c!==GL?i+1:-1;
+ if(prev<0&&next<0)ctx.hidden=true;
+ ctx.onclick=()=>{const on=before.hidden&&after.hidden;if(on){before.textContent=prev>=0?P[prev].t:'';after.textContent=next>=0?P[next].t:'';t.classList.remove('clip');more.textContent='Show less'}before.hidden=!on||prev<0;after.hidden=!on||next<0;ctx.textContent=on?'Hide surrounding text':'Show surrounding text'};
+ a.append(more,ctx);li.append(a);
+ return li;
+}
+function renderSources(list,ids,W,qid){list.replaceChildren(...ids.map((i,k)=>card(i,k+1,W,qid)));requestAnimationFrame(()=>{for(const li of list.children){const t=li.querySelector('.ct.clip'),a=li.querySelector('.ca');if(!t||!a)continue;if(t.scrollHeight<=t.clientHeight+3){a.firstChild.hidden=true;if([...a.children].every(x=>x.hidden))a.hidden=true}}})}
+function inline(node,text,n,qid){
+ const re=/(\*\*[^*\n]+\*\*|\*[^*\s][^*\n]*\*|\[\d+(?:\s*[,;–-]\s*\d+)*\])/g;let last=0,m;
+ while((m=re.exec(text))){if(m.index>last)node.append(text.slice(last,m.index));const s=m[0];
+  if(s.startsWith('**'))node.append(el('strong',null,s.slice(2,-2)));
+  else if(s.startsWith('*'))node.append(el('em',null,s.slice(1,-1)));
+  else{const nums=[];for(const part of s.slice(1,-1).split(/\s*[,;]\s*/)){const r=part.split(/\s*[–-]\s*/).map(Number);if(r.length===2&&r[1]>=r[0]&&r[1]-r[0]<8){for(let x=r[0];x<=r[1];x++)nums.push(x)}else nums.push(r[0])}
+   if(nums.every(x=>x>=1&&x<=n))for(const x of nums)node.append(citeBtn(x,qid));else node.append(s)}
+  last=m.index+s.length}
+ if(last<text.length)node.append(text.slice(last));
+}
+function citeBtn(x,qid){const b=el('button','cite',String(x));b.type='button';b.dataset.n=x;b.dataset.q=qid;b.setAttribute('aria-label','Passage '+x);return b}
+function renderAnswer(body,text,n,qid){
+ const frag=document.createDocumentFragment(),bullet=/^\s*([-*•]|\d+[.)])\s+/;
+ for(const block of text.replace(/\r/g,'').split(/\n\s*\n/)){
+  let para=[],list=null,ordered=false;
+  const flush=()=>{if(!para.length)return;const p=el('p'),h=/^#{1,6}\s+/.test(para[0]),txt=para.map(l=>l.replace(/^#{1,6}\s+/,'')).join(' ');if(h){const s=el('strong');inline(s,txt,n,qid);p.append(s)}else inline(p,txt,n,qid);frag.append(p);para=[]};
+  for(const l of block.split('\n')){
+   if(!l.trim())continue;
+   if(bullet.test(l)){flush();const o=/^\s*\d/.test(l);if(!list||ordered!==o){list=el(o?'ol':'ul');ordered=o;const k=parseInt(l,10);if(o&&k>1)list.start=k;frag.append(list)}const li=el('li');inline(li,l.replace(bullet,''),n,qid);list.append(li)}
+   else{list=null;para.push(l.trim())}
+  }
+  flush();
+ }
+ body.replaceChildren(frag);
+ stick(body.closest('.ans'));
+}
+function stick(a){if(a)a.classList.toggle('stick',a.offsetHeight<innerHeight-70)}
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>document.querySelectorAll('.ans').forEach(stick),150)});
+document.addEventListener('click',e=>{const b=e.target.closest('.cite');if(!b)return;const qa=b.closest('.qa');const c=qa&&qa.querySelector('.card:nth-child('+b.dataset.n+')');if(!c)return;c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});c.classList.add('hot');const t=c.querySelector('.ct');t.classList.remove('clip');const mb=c.querySelector('.ca button');if(mb)mb.textContent='Show less';clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('hot'),2200)});
+
+/* ---------- asking ---------- */
+function prompt(q,ids,hist){
+ const L=['You are answering a question about the book "Abhidhamma in Daily Life" by Nina van Gorkom. Use only the numbered passages from the book given below.','',
+ 'How to answer:',
+ '- Answer the question directly in the first sentence, then explain. Aim for 120 to 300 words unless the question needs more.',
+ '- Base every statement on the passages. Right after each sentence that uses a passage, cite it by number in square brackets, like [2] or [1][4]. Cite only numbers listed below.',
+ '- Quote short phrases from the passages in quotation marks where the book\'s own wording helps.',
+ '- Use the book\'s Pāli terms with a short English gloss the first time, as the book does.',
+ '- If the passages do not answer the question, say so plainly, say what they do cover, and suggest a related question the book can answer. Do not add teachings, facts or advice that are not in the passages.',
+ '- Write plain paragraphs; a short list is fine for lists. You may use **bold** for key terms. No headings, no preamble, no sign-off.',
+ '- You are not the author: do not write as Nina van Gorkom. Say "the book" when you refer to it.'];
+ if(hist.length){L.push('','Earlier in this conversation, for context only (the passages below are for the new question):');for(const h of hist)L.push('Q: '+h.q,'A: '+h.a.replace(/\[\d+[^\]]*\]/g,'').slice(0,1200))}
+ L.push('','Passages:');
+ ids.forEach((i,k)=>L.push('','['+(k+1)+'] '+label(i),P[i].t));
+ L.push('','Question: '+q);
+ return L.join('\n');
+}
+const COPY={rate_limited:'Claude is busy or your usage limit has been reached. Try again in a little while.',session_expired:'Your Claude session has expired. Sign in again, then ask again.',refused:'Claude declined to answer this. Try asking it another way.',empty_completion:'No answer came back. Try a simpler question.',prompt_too_large:'This question pulled in too much text. Try a narrower question.',invalid_request:'The question could not be sent. Try rephrasing it.'};
+const GONE=new Set(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed']);
+function setStatus(html){$('st').replaceChildren();for(const [t,b] of html)$('st').append(b?el('b',null,t):t)}
+function readyStatus(){const n=P?P.length:0;setStatus(sampleState==='off'?[['Answers need Claude, which is not available here, so you get the passages that match. '],[n+' passages',1],[' searched.']]:[['Searching '],[CH.length-3+' chapters',1],[', the preface, glossary and notes · '],[n+' passages',1]])}
+function setMode(){$('go').textContent=sampleState==='off'?'Search':'Ask'}
+
+function block(item){
+ const qid='qa'+(++seq);item.qid=qid;
+ const a=el('article','qa');a.id=qid;
+ const h=el('div','qh');h.append(el('h2',null,item.q));if(item.mode==='search')h.append(el('span','tag','Passages only'));a.append(h);
+ const cols=el('div','cols'),ans=el('section','ans'),body=el('div','body');body.setAttribute('aria-live','polite');
+ const acts=el('div','acts'),note=el('p','note');note.hidden=true;
+ ans.append(body,acts,note);
+ const aside=el('aside','srcs'),hh=el('h3');hh.append(el('span',null,'From the book'),el('span',null,item.ids.length+' passage'+(item.ids.length===1?'':'s')));const list=el('ol','cards');aside.append(hh,list);
+ cols.append(ans,aside);a.append(cols);
+ item.el={a,body,acts,note,list};
+ renderSources(list,item.ids,item.W||expand(item.q),qid);
+ return a;
+}
+function actions(item){
+ const {acts}=item.el;acts.replaceChildren();
+ if(item.busy){const s=el('button','btn','Stop');s.type='button';s.onclick=()=>item.ctl&&item.ctl.abort();acts.append(s);return}
+ if(item.a){const c=el('button','btn','Copy answer');c.type='button';c.onclick=async()=>{const txt=item.q+'\n\n'+item.a+'\n\nPassages (Abhidhamma in Daily Life, Nina van Gorkom):\n'+item.ids.map((i,k)=>(k+1)+'. '+label(i)+': “'+P[i].t.slice(0,160).replace(/\s+/g,' ')+'…”').join('\n');try{await navigator.clipboard.writeText(txt);c.textContent='Copied'}catch(e){c.textContent='Could not copy'}setTimeout(()=>c.textContent='Copy answer',1800)};acts.append(c)}
+ if(sampleState!=='off'&&item.ids.length){const r=el('button','btn',item.a?'Ask again':'Get an answer');r.type='button';r.onclick=()=>answer(item,true);acts.append(r)}
+ const f=el('button','btn','Follow up');f.type='button';f.onclick=()=>{$('q').focus();$('q').placeholder=innerWidth<560?'Ask a follow-up…':'Ask a follow-up to “'+item.q.slice(0,60)+'”…';followOf=item};acts.append(f);
+}
+let followOf=null;
+function save(){try{localStorage.setItem('ask-adl',JSON.stringify({v:DATA_V,t:thread.filter(x=>!x.busy).slice(0,12).map(x=>({q:x.q,a:x.a||'',ids:x.ids,mode:x.mode}))}))}catch(e){}}
+async function answer(item,again){
+ const {body,note}=item.el;
+ note.hidden=true;note.className='note';
+ if(!item.ids.length){body.replaceChildren(el('p','empty','No passage in the book matched these words. Try other words, a Pāli term, or one of the suggestions above.'));item.mode='search';actions(item);return}
+ if(sampleState==='pending'){const th=thinking('Connecting to Claude…');body.replaceChildren(th);const tm=setTimeout(()=>{th.lastChild.textContent='Still connecting to Claude. The passages that match your question are already beside this.'},8000);sample=await samplePromise;clearTimeout(tm)}
+ if(!sample||sampleState==='off'){if(!item.a){item.mode='search';tagSearch(item);body.replaceChildren(el('p','empty','Claude is not available in this view, so here are the passages from the book that best match your question.'))}actions(item);save();return}
+ const ctl=new AbortController(),prevA=item.a;item.ctl=ctl;item.busy=true;item.mode='ai';item.a='';actions(item);
+ body.replaceChildren(thinking('Reading '+item.ids.length+' passages…'));
+ const opts={signal:ctl.signal,modelTier:'default',onText:({text})=>{item.a=text;renderAnswer(body,text,item.ids.length,item.qid)}};
+ if(again)opts.cache=false;
+ try{
+  const r=await sample(prompt(item.q,item.ids,item.hist||[]),opts);
+  item.a=r.text;renderAnswer(body,r.text,item.ids.length,item.qid);
+  if(r.truncated){note.hidden=false;note.textContent='The answer was cut short. Ask a narrower question for the rest.'}
+ }catch(e){
+  const code=e&&e.code||'upstream_error';
+  if(code==='refused'){item.a='';body.replaceChildren()}
+  else if(e&&e.text){item.a=e.text;renderAnswer(body,e.text,item.ids.length,item.qid)}
+  else if(!item.a){item.a=prevA;if(prevA)renderAnswer(body,prevA,item.ids.length,item.qid);else body.replaceChildren()}
+  if(GONE.has(code)){sampleState='off';setMode();readyStatus();for(const x of thread)if(x!==item&&x.el&&!x.busy)actions(x);item.mode='search';if(!item.a)tagSearch(item);if(!item.a)body.replaceChildren(el('p','empty','Claude is not available in this view, so here are the passages from the book that best match your question.'))}
+  else if(code==='cancelled'){note.hidden=false;note.textContent=item.a?'Stopped.':'Stopped before an answer came.'}
+  else{note.hidden=false;note.className='note warn';note.textContent=COPY[code]||(item.a?'The answer was interrupted. Ask again to get the rest.':'Something went wrong while answering. Ask again in a moment.')}
+ }finally{item.busy=false;item.ctl=null;actions(item);save()}
+}
+function tagSearch(item){const h=item.el.a.querySelector('.qh');if(h&&!h.querySelector('.tag'))h.append(el('span','tag','Passages only'))}
+function thinking(t){const d=el('div','think');const s=el('span','dots');s.append(el('i'),el('i'),el('i'));d.append(s,t);return d}
+function ask(q){
+ q=q.trim().replace(/\s+/g,' ');if(!q)return;
+ if(!P){setStatus([['The book is still loading. Your question will be asked as soon as it is ready.']]);pendingQ=q;return}
+ const nt=terms(q).length,prev=followOf||(thread[0]&&(nt===0||nt<6&&/\b(it|this|that|they|them|those|these|he|she|more|example|examples)\b/i.test(q))?thread[0]:null);
+ followOf=null;$('q').placeholder=PH();
+ const {ids,W}=search(q,prev?prev.q:'');
+ const item={q,ids,W,a:'',mode:sampleState==='off'?'search':'ai',hist:prev&&prev.a?[{q:prev.q,a:prev.a}]:[]};
+ thread.unshift(item);
+ const node=block(item);const ex=$('ex');$('thread').insertBefore(node,$('thread').firstChild);if(ex&&thread.length>=3)ex.remove();
+ node.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ $('q').value='';fit();
+ answer(item,false);
+ clearBtn();
+}
+let pendingQ=null;
+function clearBtn(){let b=$('clr');if(thread.length&&!b){b=el('button','btn clear','Clear my questions');b.id='clr';b.type='button';b.onclick=()=>{for(const x of thread){if(x.ctl)x.ctl.abort();x.el.a.remove()}thread.length=0;save();b.remove()};$('thread').after(b)}}
+
+/* ---------- form ---------- */
+const PH=()=>innerWidth<560?'Ask about citta, anger…':'Ask about citta, kamma, anger, meditation, death…';
+$('q').placeholder=PH();
+const fit=()=>{const t=$('q');t.style.height='auto';t.style.height=Math.min(180,t.scrollHeight)+'px'};
+$('q').addEventListener('input',fit);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask($('q').value)}});
+$('f').addEventListener('submit',e=>{e.preventDefault();ask($('q').value)});
+const SUG=['How should I deal with anger?','Is there a self?','What happens at the moment of death?','What is the difference between samatha and vipassanā?','Why is attachment so hard to notice?','What does a sotāpanna eradicate?'];
+function sugs(){
+ const s1=$('s1');for(const q of SUG){const b=el('button','chip',q);b.type='button';b.onclick=()=>ask(q);s1.append(b)}
+ drawBook();
+}
+function drawBook(){
+ const s2=$('s2');s2.replaceChildren(el('span',null,'The book\'s own study questions'));
+ const qs=META.questions.slice().sort(()=>Math.random()-.5).slice(0,3);
+ for(const x of qs){const b=el('button','chip bk',x.q);b.type='button';b.append(el('small',null,CH[x.c].l));b.onclick=()=>ask(x.q);s2.append(b)}
+ const m=el('button','shuf','Show others');m.type='button';m.onclick=drawBook;s2.append(m);
+}
+sugs();
+
+/* ---------- Claude ---------- */
+const host=()=>new Promise(res=>{const go=()=>res(window.claude&&typeof window.claude.use==='function'?window.claude:null);if(window.claude)go();else if(document.readyState==='complete')setTimeout(go,400);else addEventListener('load',()=>setTimeout(go,400),{once:true})});
+const samplePromise=host().then(c=>c?c.use('sample'):null).then(s=>{sample=s;sampleState=s?'on':'off';setMode();if(P)readyStatus();return s},()=>{sampleState='off';setMode();if(P)readyStatus();return null});
+
+/* ---------- restore ---------- */
+let saved=null;try{saved=JSON.parse(localStorage.getItem('ask-adl')||'null')}catch(e){}
+const H=window.claude&&window.claude.hot;
+let hotData=null;
+if(H&&H.snapshot)H.snapshot(()=>({draft:$('q').value,v:DATA_V,t:thread.filter(x=>!x.busy).slice(0,12).map(x=>({q:x.q,a:x.a||'',ids:x.ids,mode:x.mode}))}));
+let restored=false;
+function restore(){
+ if(restored)return;restored=true;
+ const src=hotData&&hotData.v===DATA_V?hotData:saved&&saved.v===DATA_V?saved:null;
+ if(!src||!src.t||!src.t.length)return;
+ const ex=$('ex');if(ex&&src.t.length>=2)ex.remove();
+ for(const s of src.t.slice().reverse()){if(!s||!Array.isArray(s.ids))continue;const item={q:String(s.q||''),a:String(s.a||''),ids:s.ids.filter(i=>Number.isInteger(i)&&i>=0&&i<P.length),mode:s.mode==='search'?'search':'ai',hist:[]};thread.unshift(item);const node=block(item);$('thread').insertBefore(node,$('thread').firstChild);if(item.a)renderAnswer(item.el.body,item.a,item.ids.length,item.qid);else item.el.body.replaceChildren(el('p','empty',item.mode==='search'?'The passages from the book that best match this question.':'No answer was kept for this question.'));actions(item)}
+ clearBtn();
+}
+function boot(d){hotData=d&&typeof d==='object'?d:null;if(hotData&&typeof hotData.draft==='string'&&!$('q').value){$('q').value=hotData.draft;fit()}if(P)restore()}
+if(H&&H.ready)H.ready(boot);else boot(H&&H.data||null);
+
+/* ---------- load the book ---------- */
+(async()=>{
+ try{
+  const res=await fetch('passages.json');if(!res.ok)throw new Error(res.status);
+  let txt;const total=META.bytes;
+  if(res.body&&res.body.getReader){const rd=res.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;setStatus([['Loading the book · '],[Math.min(Math.round(got/1024),Math.round(total/1024))+' of '+Math.round(total/1024)+' KB',1]])}const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}txt=new TextDecoder().decode(all)}
+  else txt=await res.text();
+  P=JSON.parse(txt);buildIndex();readyStatus();
+  const EX=['Citta is a mental phenomenon; it knows','There are two kinds of reality','chief in knowing','Each citta which arises falls away immediately','is only a concept; it is not a paramattha'];
+  const exIds=EX.map(s=>P.findIndex(p=>p.t.includes(s)));const exl=$('exsrc');
+  if(exl){if(exIds.every(i=>i>=0))renderSources(exl,exIds,expand('citta mental phenomenon experience object know'),'ex');else exl.replaceChildren()}
+  restore();
+  if(pendingQ){const q=pendingQ;pendingQ=null;ask(q)}
+ }catch(e){setStatus([['The book\'s text could not be loaded. Reload the page to try again.']])}
+})();
+})();
+</script>
+</body>
+</html>
