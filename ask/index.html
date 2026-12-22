@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask Abhidhamma in Daily Life</title>
 <meta name="claude:search" content="Ask questions about Nina van Gorkom's book Abhidhamma in Daily Life and get answers drawn only from its text, each sentence cited to the passages shown beside it. The page searches the whole book, glossary and notes in the browser, then Claude writes the answer. A question box on a deep maroon band, like a reference desk or study companion for a Buddhist text.">
+<!-- Address of the answer server (ask/worker) for visitors without Claude, e.g. https://ask-abhidhamma.example.workers.dev -->
+<meta name="ask-api" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -111,7 +113,7 @@ footer p{margin:0 0 6px;max-width:90ch}
   <p class="sub">Answers drawn only from Nina van Gorkom's <em>Abhidhamma in Daily Life</em>, with every passage they rest on shown beside them.</p>
   <form id="f" autocomplete="off">
    <label for="q" class="sr" style="position:absolute;left:-9999px">Your question</label>
-   <textarea id="q" rows="1" placeholder="Ask about citta, kamma, anger, meditation, death…"></textarea>
+   <textarea id="q" rows="1" maxlength="500" placeholder="Ask about citta, kamma, anger, meditation, death…"></textarea>
    <button class="go" id="go" type="submit">Ask</button>
   </form>
   <div class="status" id="st" aria-live="polite">Loading the book…</div>
@@ -139,7 +141,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 
 <footer><div class="wrap">
  <p>Text: <em>Abhidhamma in Daily Life</em> by Nina van Gorkom (Zolag, 2015), shared under Creative Commons Attribution-No Derivative Works 3.0. The passages here are the book's own words, unchanged.</p>
- <p>Answers are written by Claude from the passages shown, on your own Claude account, and can be wrong. Check them against the passages. Your recent questions are kept only in this browser.</p>
+ <p id="fnote">Answers are written by Claude from the passages shown and can be wrong. Check them against the passages. Your recent questions are kept only in this browser.</p>
 </div></footer>
 
 <script type="application/json" id="meta">{"chapters":[{"f":"preface","t":"Preface","l":"Preface"},{"f":"paramattha","t":"The Four Paramattha Dhammas","l":"Ch. 1"},{"f":"khandhas","t":"The Five Khandhas","l":"Ch. 2"},{"f":"citta","t":"Different Aspects of Citta","l":"Ch. 3"},{"f":"lobha","t":"The Characteristic of Lobha","l":"Ch. 4"},{"f":"degreesof_lobha","t":"Different Degrees of Lobha","l":"Ch. 5"},{"f":"dosa","t":"The Characteristic of Dosa","l":"Ch. 6"},{"f":"ignorance","t":"Ignorance","l":"Ch. 7"},{"f":"ahetukacittas","t":"Ahetuka Cittas (Rootless Cittas)","l":"Ch. 8"},{"f":"unknownahetuka_cittas","t":"Ahetuka Cittas which are Unknown in Daily Life","l":"Ch. 9"},{"f":"firstcitta","t":"The First Citta in Life","l":"Ch. 10"},{"f":"rebirth-consciousness","t":"Different Types of Rebirth-Consciousness","l":"Ch. 11"},{"f":"bhavanga","t":"The Function of Bhavanga (Life-Continuum)","l":"Ch. 12"},{"f":"functionsof_citta","t":"Functions of Citta","l":"Ch. 13"},{"f":"javana","t":"The Function of Javana","l":"Ch. 14"},{"f":"tadarammanacuti","t":"The Functions of Tadārammaṇa and Cuti","l":"Ch. 15"},{"f":"objectsdoors","t":"Objects and Doors","l":"Ch. 16"},{"f":"doorsphysical_bases","t":"Doors and Physical Bases of Citta","l":"Ch. 17"},{"f":"elements","t":"Elements","l":"Ch. 18"},{"f":"sobhana","t":"The Sobhana Cittas in our Life","l":"Ch. 19"},{"f":"planes","t":"Planes of Existence","l":"Ch. 20"},{"f":"samatha","t":"Samatha","l":"Ch. 21"},{"f":"jhanacittas","t":"Jhānacittas","l":"Ch. 22"},{"f":"lokuttara","t":"Lokuttara Cittas","l":"Ch. 23"},{"f":"enlightenment","t":"Enlightenment","l":"Ch. 24"},{"f":"glossary","t":"Glossary","l":"Glossary"},{"f":"footnotes","t":"Footnotes","l":"Notes"}],"questions":[{"c":1,"q":"What is the difference between nāma and rūpa?"},{"c":1,"q":"What is the difference between citta and cetasika?"},{"c":1,"q":"Do cetasikas experience an object?"},{"c":1,"q":"Is there more than one cetasika arising together with the citta?"},{"c":1,"q":"Can nibbāna experience an object?"},{"c":1,"q":"Is nibbāna a “self”?"},{"c":2,"q":"Which paramattha dhammas are nāma?"},{"c":2,"q":"Which paramattha dhammas are saṅkhāra dhamma (conditioned realities)?"},{"c":2,"q":"Which paramattha dhamma is the unconditioned reality?"},{"c":2,"q":"Which saṅkhāra dhammas are nāma?"},{"c":2,"q":"Are all cetasikas saṅkhārakkhandha?"},{"c":2,"q":"Is vedanā cetasika (feeling) a khandha?"},{"c":2,"q":"Is saññā cetasika (remembrance or perception) a khandha?"},{"c":2,"q":"Is painful bodily feeling vipāka?"},{"c":2,"q":"Is unhappy mental feeling vipāka?"},{"c":2,"q":"Which khandhas are nāma?"},{"c":2,"q":"Is seeing-consciousness a khandha?"},{"c":2,"q":"Is the concept “human being” a khandha?"},{"c":2,"q":"Is sound a khandha?"},{"c":2,"q":"Which paramattha dhammas are khandha?"},{"c":3,"q":"People are born into different circumstances: some are born rich, others are born poor. What is the cause of this?"},{"c":3,"q":"People behave differently: some are stingy, others are generous. By what is this conditioned?"},{"c":3,"q":"Each citta which arises falls away completely. How is it possible that defilements can be accumulated?"},{"c":4,"q":"When there is lobha is there always pleasant feeling, somanassa, as well?"},{"c":4,"q":"Does diṭṭhi, wrong view, arise only with lobha-mūla-citta?"},{"c":4,"q":"How many types of lobha-mūla-citta are there? Why is it useful to know this?"},{"c":5,"q":"When the objective is not dāna (generosity), sīla (morality) or bhāvanā (mental development), can talking be done with kusala citta?"},{"c":5,"q":"Which cetasika is kamma?"},{"c":5,"q":"Which are the ten akusala kamma-pathas?"},{"c":5,"q":"Are all kinds of wrong view, diṭṭhi, akusala kamma-patha?"},{"c":5,"q":"Why does attachment always lead to sorrow?"},{"c":5,"q":"Who has eradicated all kinds of lobha?"},{"c":6,"q":"Why is lobha a condition for dosa?"},{"c":6,"q":"Is there akusala kamma-patha through the mind performed with dosa-mūla-citta?"},{"c":7,"q":"What is ignorance? Why should it be eradicated?"},{"c":7,"q":"How can it be eradicated?"},{"c":7,"q":"When there is doubt (vicikicchā) about realities, is there moha as well?"},{"c":7,"q":"On account of experiences through which doors can moha arise?"},{"c":8,"q":"Which are the six hetus (roots)?"},{"c":8,"q":"When there is seeing it may be kusala vipāka or akusala vipāka. Are there hetus accompanying seeing-consciousness?"},{"c":9,"q":"What is kiriyacitta?"},{"c":9,"q":"When we smile, is it always motivated by lobha, attachment?"},{"c":9,"q":"Can akusala cittas and kusala cittas arise in a sense-door process?"},{"c":10,"q":"How many functions of citta are there in all?"},{"c":10,"q":"The four classes, jātis, of citta are: akusala, kusala, vipāka and kiriya. Of which jāti is the paṭisandhi-citta?"},{"c":10,"q":"Is birth as a human being always the result of kusala kamma?"},{"c":10,"q":"When does human life start?"},{"c":10,"q":"Why is birth sorrow (dukkha)?"},{"c":11,"q":"Can the paṭisandhi-citta be ahetuka?"},{"c":11,"q":"How many types of paṭisandhi-citta are there?"},{"c":11,"q":"How many types of paṭisandhi-citta are akusala vipāka?"},{"c":11,"q":"When the paṭisandhi-citta is accompanied by wisdom, by which factor is this conditioned?"},{"c":12,"q":"At which moments do bhavanga-cittas arise?"},{"c":12,"q":"When did the first bhavanga-citta in life arise?"},{"c":12,"q":"Can bhavanga-citta be ahetuka?"},{"c":12,"q":"Can bhavanga-citta be accompanied by wisdom?"},{"c":13,"q":"Which citta in the mind-door process precedes the kusala cittas or akusala cittas arising in that process? What is its function?"},{"c":13,"q":"Is the citta which in the mind-door process precedes the kusala cittas or akusala cittas the first citta in that process experiencing the object?"},{"c":13,"q":"Can this citta be accompanied by wisdom?"},{"c":13,"q":"Sound is experienced through the ear-door and through the mind-door. Has the sound fallen away when it is experienced through the mind-door?"},{"c":13,"q":"How many types of citta can perform the function of adverting to the object, āvajjana ?"},{"c":14,"q":"Are there vipākacittas which can perform the function of javana?"},{"c":15,"q":"Why can tadārammaṇa-citta not arise in the rūpa-brahma planes and in the arūpa-brahma planes?"},{"c":15,"q":"By how many types of citta can the function of cuti (dying) be performed?"},{"c":16,"q":"Through which doors can motion be experienced?"},{"c":16,"q":"Through which door can bodysense be experienced?"},{"c":16,"q":"What class of ārammaṇa (object) is cohesion?"},{"c":16,"q":"What class of ārammaṇa is lobha-mūla-citta (citta rooted in attachment)?"},{"c":16,"q":"Through which door can lobha-mūla-citta be experienced?"},{"c":16,"q":"Through which doors can lobha-mūla-citta experience an object?"},{"c":16,"q":"What class of ārammaṇa is cold?"},{"c":16,"q":"What class of ārammaṇa is painful bodily feeling?"},{"c":16,"q":"What class of ārammaṇa is unpleasant mental feeling?"},{"c":16,"q":"What class of ārammaṇa is paññā (wisdom)?"},{"c":16,"q":"Is the word “peace” an ārammaṇa? If so, what class?"},{"c":16,"q":"How many doors are rūpa and how many nāma?"},{"c":16,"q":"Can visible object be experienced through the mind-door?"},{"c":16,"q":"Through how many doors does citta know dhammārammaṇa?"},{"c":16,"q":"How many classes of ārammaṇa are known through the mind-door?"},{"c":17,"q":"Can citta know an object, ārammaṇa, without being dependent on any doorway?"},{"c":17,"q":"Through how many doors can citta know an ārammaṇa?"},{"c":17,"q":"Through how many doors does the five-door-adverting-consciousness (pañca-dvārāvajjana-citta) experience an object?"},{"c":17,"q":"Through how many doors does mind-door-adverting-consciousness mano-dvārāvajjana-citta) experience an object?"},{"c":17,"q":"Through how many doors does hearing-consciousness (sota-viññāṇa) experience an object?"},{"c":17,"q":"Through how many doors does santīraṇa-citta perform the function of investigating, santīraṇa?"},{"c":17,"q":"Does santīraṇa-citta perform the function of paṭisandhi in dependence on a doorway?"},{"c":17,"q":"Of how many cittas is the eye-base (cakkhu-vatthu) the place of origin?"},{"c":17,"q":"Can the earsense (sotappasāda-rūpa) be door, dvāra, or base, vatthu, or both?"},{"c":17,"q":"What are the respective functions of dvāra and vatthu?"},{"c":18,"q":"When realities are classified as eighteen elements, what element is cetasika?"},{"c":18,"q":"Which paramattha dhammas are viññāṇa-dhātu (consciousness-element)?"},{"c":18,"q":"Is mind-consciousness-element (mano-viññāṇa-dhātu) included in viññāṇa-dhātu?"},{"c":18,"q":"Through how many doors can mind-element (mano-dhātu) experience an object?"},{"c":18,"q":"Why is also nibbāna an element?"},{"c":19,"q":"Which cittas are ahetuka (without hetu)? Are they always asobhana?"},{"c":19,"q":"Do arahats have asobhana cittas?"},{"c":19,"q":"Why is the jhānacitta not kāmāvacara citta?"},{"c":19,"q":"Are mahā-kusala cittas always accompanied by somanassa (pleasant feeling)?"},{"c":19,"q":"Can vipākacitta be sobhana citta?"},{"c":19,"q":"Can kiriyacitta be sobhana citta?"},{"c":19,"q":"Why has the arahat mahā-kiriyacittas instead of mahā-kusala cittas?"},{"c":19,"q":"How many types of kāmāvacara cittas are there?"},{"c":20,"q":"Why do the Buddha’s teachings speak about hell?"},{"c":20,"q":"What is a plane of existence?"},{"c":20,"q":"What is the difference between “plane of citta” and “plane of existence”?"},{"c":20,"q":"The human plane is a sensuous plane of existence. Are there in the human plane only cittas which are kāmāvacara cittas (cittas of the sensuous plane of citta)?"},{"c":20,"q":"The rūpa-brahma planes are not sensuous planes of existence. Can there be kāmāvacara cittas in the rūpa-brahma planes? If so, all types?"},{"c":21,"q":"Which paramattha dhamma are the jhāna-factors?"},{"c":21,"q":"Which khandha is the jhāna-factor which is pīti (rapture)?"},{"c":21,"q":"Which khandha is the jhāna-factor which is sukha (happy feeling)?"},{"c":21,"q":"When seeing now, is there ekaggatā cetasika? What is ts function?"},{"c":21,"q":"What is the function of ekaggatā cetasika which arises with the jhāna-citta? What is its object?"},{"c":21,"q":"Why is mindfulness of breathing one of the most difficult subjects of meditation?"},{"c":21,"q":"What is the difference between sammā-sati (right mindfulness) in samatha and sammā-sati in vipassanā? What are their respective objects of awareness?"},{"c":21,"q":"If one only develops samatha and not vipassanā, why can the hindrances not be eradicated?"},{"c":22,"q":"What is the advantage of arūpa-jhāna, compared to rūpa-jhāna?"},{"c":22,"q":"What is the difference between the fourth stage of arūpa-jhāna, the “Sphere of neither perception nor non-perception”, and “cessation”?"},{"c":22,"q":"Can anybody who has developed the fourth stage of arūpa-jhāna attain cessation?"},{"c":22,"q":"What is the purpose of the “supernormal powers” (abhiññās)?"},{"c":22,"q":"When six abhiññās are mentioned, which of those is the greatest?"},{"c":22,"q":"What benefit is there for those who develop both jhāna and vipassanā and attain enlightenment?"},{"c":22,"q":"What is the object of citta at the moment of jhāna?"},{"c":22,"q":"Through which door can the jhānacitta experience an object?"},{"c":22,"q":"What is the object of lokuttara jhānacitta?"}],"bytes":516221}</script>
@@ -149,7 +151,8 @@ const $=id=>document.getElementById(id);
 const META=JSON.parse($('meta').textContent);
 const CH=META.chapters,GL=CH.findIndex(c=>c.f==='glossary'),NT=CH.findIndex(c=>c.f==='footnotes');
 const DATA_V=String(META.bytes);
-let P=null,IDX=null,sample=null,sampleState='pending';
+let P=null,IDX=null,sample=null,sampleState='pending',backend=null;
+const API=((document.querySelector('meta[name="ask-api"]')||{}).content||'').trim().replace(/\/+$/,'');
 const thread=[];let seq=0;
 
 /* ---------- text tools ---------- */
@@ -291,10 +294,13 @@ function prompt(q,ids,hist){
  L.push('','Question: '+q);
  return L.join('\n');
 }
-const COPY={rate_limited:'Claude is busy or your usage limit has been reached. Try again in a little while.',session_expired:'Your Claude session has expired. Sign in again, then ask again.',refused:'Claude declined to answer this. Try asking it another way.',empty_completion:'No answer came back. Try a simpler question.',prompt_too_large:'This question pulled in too much text. Try a narrower question.',invalid_request:'The question could not be sent. Try rephrasing it.'};
+const COPY={rate_limited:'Claude is busy or your usage limit has been reached. Try again in a little while.',session_expired:'Your Claude session has expired. Sign in again, then ask again.',refused:'Claude declined to answer this. Try asking it another way.',empty_completion:'No answer came back. Try a simpler question.',prompt_too_large:'This question pulled in too much text. Try a narrower question.',invalid_request:'The question could not be sent. Try rephrasing it.',too_many:'You have asked a lot of questions this hour. Try again later; the passages are still shown.',daily_limit:'Today\'s answers have all been used. The passages are still shown, and answers will be back tomorrow.',spend_limit:'Answers are paused because this site\'s monthly budget for Claude has been used. The passages are still shown.',busy:'Claude is busy right now. Try again in a moment.',stale:'The book\'s text was just updated. Reload the page and ask again.',network:'The answer service could not be reached. Check your connection and try again.',not_configured:'Answers are not available right now. The passages that match are still shown.'};
 const GONE=new Set(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed']);
+/* The answer server's limits: answers stop for a while, search goes on */
+const PAUSE=new Set(['daily_limit','spend_limit','not_configured']);let paused='';
+const offText=()=>paused?COPY[paused]:'Claude is not available in this view, so here are the passages from the book that best match your question.';
 function setStatus(html){$('st').replaceChildren();for(const [t,b] of html)$('st').append(b?el('b',null,t):t)}
-function readyStatus(){const n=P?P.length:0;setStatus(sampleState==='off'?[['Answers need Claude, which is not available here, so you get the passages that match. '],[n+' passages',1],[' searched.']]:[['Searching '],[CH.length-3+' chapters',1],[', the preface, glossary and notes · '],[n+' passages',1]])}
+function readyStatus(){const n=P?P.length:0;setStatus(sampleState==='off'?[[paused?'Answers are paused right now, so you get the passages that match. ':'Answers need Claude, which is not available here, so you get the passages that match. '],[n+' passages',1],[' searched.']]:[['Searching '],[CH.length-3+' chapters',1],[', the preface, glossary and notes · '],[n+' passages',1]])}
 function setMode(){$('go').textContent=sampleState==='off'?'Search':'Ask'}
 
 function block(item){
@@ -323,14 +329,14 @@ async function answer(item,again){
  const {body,note}=item.el;
  note.hidden=true;note.className='note';
  if(!item.ids.length){body.replaceChildren(el('p','empty','No passage in the book matched these words. Try other words, a Pāli term, or one of the suggestions above.'));item.mode='search';actions(item);return}
- if(sampleState==='pending'){const th=thinking('Connecting to Claude…');body.replaceChildren(th);const tm=setTimeout(()=>{th.lastChild.textContent='Still connecting to Claude. The passages that match your question are already beside this.'},8000);sample=await samplePromise;clearTimeout(tm)}
- if(!sample||sampleState==='off'){if(!item.a){item.mode='search';tagSearch(item);body.replaceChildren(el('p','empty','Claude is not available in this view, so here are the passages from the book that best match your question.'))}actions(item);save();return}
+ if(sampleState==='pending'){const th=thinking('Connecting to Claude…');body.replaceChildren(th);const tm=setTimeout(()=>{th.lastChild.textContent='Still connecting to Claude. The passages that match your question are already beside this.'},8000);await samplePromise;clearTimeout(tm)}
+ if(sampleState==='off'){if(!item.a){item.mode='search';tagSearch(item);body.replaceChildren(el('p','empty',offText()))}actions(item);save();return}
  const ctl=new AbortController(),prevA=item.a;item.ctl=ctl;item.busy=true;item.mode='ai';item.a='';actions(item);
  body.replaceChildren(thinking('Reading '+item.ids.length+' passages…'));
  const opts={signal:ctl.signal,modelTier:'default',onText:({text})=>{item.a=text;renderAnswer(body,text,item.ids.length,item.qid)}};
  if(again)opts.cache=false;
  try{
-  const r=await sample(prompt(item.q,item.ids,item.hist||[]),opts);
+  const r=backend==='api'?await askApi(item,opts):await sample(prompt(item.q,item.ids,item.hist||[]),opts);
   item.a=r.text;renderAnswer(body,r.text,item.ids.length,item.qid);
   if(r.truncated){note.hidden=false;note.textContent='The answer was cut short. Ask a narrower question for the rest.'}
  }catch(e){
@@ -338,11 +344,41 @@ async function answer(item,again){
   if(code==='refused'){item.a='';body.replaceChildren()}
   else if(e&&e.text){item.a=e.text;renderAnswer(body,e.text,item.ids.length,item.qid)}
   else if(!item.a){item.a=prevA;if(prevA)renderAnswer(body,prevA,item.ids.length,item.qid);else body.replaceChildren()}
-  if(GONE.has(code)){sampleState='off';setMode();readyStatus();for(const x of thread)if(x!==item&&x.el&&!x.busy)actions(x);item.mode='search';if(!item.a)tagSearch(item);if(!item.a)body.replaceChildren(el('p','empty','Claude is not available in this view, so here are the passages from the book that best match your question.'))}
+  if(GONE.has(code)||PAUSE.has(code)){if(PAUSE.has(code))paused=code;sampleState='off';setMode();readyStatus();for(const x of thread)if(x!==item&&x.el&&!x.busy)actions(x);if(!item.a){item.mode='search';tagSearch(item);body.replaceChildren(el('p','empty',offText()))}else if(paused){note.hidden=false;note.className='note warn';note.textContent=COPY[code]}}
   else if(code==='cancelled'){note.hidden=false;note.textContent=item.a?'Stopped.':'Stopped before an answer came.'}
   else{note.hidden=false;note.className='note warn';note.textContent=COPY[code]||(item.a?'The answer was interrupted. Ask again to get the rest.':'Something went wrong while answering. Ask again in a moment.')}
  }finally{item.busy=false;item.ctl=null;actions(item);save()}
 }
+/* Visitors without Claude: the answer server writes the answer (ask/worker) */
+async function askApi(item,{signal,onText}){
+ const hist=(item.hist||[]).slice(0,1).map(h=>({q:h.q.slice(0,500),a:h.a.replace(/\[\d+[^\]]*\]/g,'').slice(0,1200)}));
+ let res;
+ try{res=await fetch(API+'/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:item.q.slice(0,500),ids:item.ids,v:Number(DATA_V),hist}),signal})}
+ catch(e){throw{code:signal.aborted?'cancelled':'network',message:String(e)}}
+ if(!res.ok||!res.body){let code='upstream_error';try{code=(await res.json()).error||code}catch(e){}throw{code,message:'HTTP '+res.status}}
+ /* The answer arrives as Claude's server-sent events */
+ const rd=res.body.getReader(),dec=new TextDecoder();let buf='',text='',stop='',raf=0;
+ const fail=code=>text&&code!=='refused'?{code,message:code,text}:{code,message:code};
+ const show=()=>{raf=0;onText({text})};
+ try{
+  for(;;){
+   let r;try{r=await rd.read()}catch(e){throw fail(signal.aborted?'cancelled':'network')}
+   if(r.done)break;
+   buf+=dec.decode(r.value,{stream:true}).replace(/\r/g,'');
+   let k;while((k=buf.indexOf('\n\n'))>=0){
+    const ev=buf.slice(0,k);buf=buf.slice(k+2);let data='';
+    for(const line of ev.split('\n'))if(line.startsWith('data:'))data+=line.slice(5).trim();
+    let m;try{m=JSON.parse(data)}catch(e){continue}
+    if(m.type==='content_block_delta'&&m.delta&&m.delta.type==='text_delta'){text+=m.delta.text;if(!raf)raf=requestAnimationFrame(show)}
+    else if(m.type==='message_delta'&&m.delta&&m.delta.stop_reason)stop=m.delta.stop_reason;
+    else if(m.type==='error')throw fail(m.error&&/overloaded|rate_limit/.test(m.error.type||'')?'busy':'upstream_error');
+    else if(m.type==='message_stop'){if(stop==='refusal')throw fail('refused');return{text,truncated:stop==='max_tokens'}}
+   }
+  }
+  throw fail(signal.aborted?'cancelled':'network');
+ }finally{if(raf)cancelAnimationFrame(raf);rd.cancel().catch(()=>{})}
+}
+function setNote(){const n=$('fnote');if(n)n.textContent=backend==='api'?'Answers are written by Claude from the passages shown and can be wrong. Check them against the passages. To write an answer, your question and those passages are sent to Anthropic, the maker of Claude, through this site\'s answer server. Your recent questions are kept only in this browser.':backend==='claude'?'Answers are written by Claude from the passages shown, on your own Claude account, and can be wrong. Check them against the passages. Your recent questions are kept only in this browser.':'Claude\'s answers are not available here, so the page shows the passages that match. Your recent questions are kept only in this browser.'}
 function tagSearch(item){const h=item.el.a.querySelector('.qh');if(h&&!h.querySelector('.tag'))h.append(el('span','tag','Passages only'))}
 function thinking(t){const d=el('div','think');const s=el('span','dots');s.append(el('i'),el('i'),el('i'));d.append(s,t);return d}
 function ask(q){
@@ -383,8 +419,9 @@ function drawBook(){
 sugs();
 
 /* ---------- Claude ---------- */
-const host=()=>new Promise(res=>{const go=()=>res(window.claude&&typeof window.claude.use==='function'?window.claude:null);if(window.claude)go();else if(document.readyState==='complete')setTimeout(go,400);else addEventListener('load',()=>setTimeout(go,400),{once:true})});
-const samplePromise=host().then(c=>c?c.use('sample'):null).then(s=>{sample=s;sampleState=s?'on':'off';setMode();if(P)readyStatus();return s},()=>{sampleState='off';setMode();if(P)readyStatus();return null});
+/* Inside claude.ai the page sits in a frame and Claude may arrive a little late; a top-level page with an answer server needs no wait */
+const host=()=>new Promise(res=>{const go=()=>res(window.claude&&typeof window.claude.use==='function'?window.claude:null);if(window.claude||API&&window.top===window)go();else if(document.readyState==='complete')setTimeout(go,400);else addEventListener('load',()=>setTimeout(go,400),{once:true})});
+const samplePromise=host().then(c=>c?c.use('sample'):null).then(s=>s,()=>null).then(s=>{sample=s;backend=s?'claude':!window.claude&&API?'api':null;sampleState=backend?'on':'off';setMode();setNote();if(P)readyStatus();return s});
 
 /* ---------- restore ---------- */
 let saved=null;try{saved=JSON.parse(localStorage.getItem('ask-adl')||'null')}catch(e){}

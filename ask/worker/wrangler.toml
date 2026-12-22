@@ -1,0 +1,29 @@
+name = "ask-abhidhamma"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Where the Worker reads the book: the GitHub Pages copy of the Ask page.
+SITE_URL = "https://alwell.github.io/Abhidhamma_in_Daily_Life/ask/"
+# Sites allowed to ask for answers, separated by commas.
+ALLOWED_ORIGINS = "https://alwell.github.io"
+# The Claude model, and how much thought it puts into each answer (low, medium or high).
+MODEL = "claude-opus-5-6"
+EFFORT = "low"
+# Answers each visitor can get per hour, and answers in total per day (UTC).
+PER_HOUR = "20"
+PER_DAY = "100"
+
+[[durable_objects.bindings]]
+name = "LIMITS"
+class_name = "Limits"
+
+[exports.Limits]
+type = "durable-object"
+storage = "sqlite"
+
+# Keep the Worker's error messages for the dashboard's Observability tab,
+# without a log line for every visitor's request.
+[observability.logs]
+enabled = true
+invocation_logs = false
