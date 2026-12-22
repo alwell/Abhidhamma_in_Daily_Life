@@ -33,7 +33,7 @@ All of this happens in the browser, and takes about 15 minutes.
 
    GitHub Pages updates within a few minutes. Ask a question on the live site to check.
 
-From then on, every push to `master` redeploys the Worker too.
+From then on, every push to `master` redeploys the Worker too. A push to any other branch builds a test copy instead, a Preview, set up in the `[previews]` part of `wrangler.toml`. A Preview has no API key, so it can't ask Claude or cost anything. To turn Previews off, go to **Settings**, then **Build**, then **Branch control**, and clear **Enable Preview Builds**.
 
 ### Or from a terminal
 
