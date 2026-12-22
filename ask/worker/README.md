@@ -16,14 +16,15 @@ All of this happens in the browser, and takes about 15 minutes.
 
 1. **Anthropic API key.** Sign in to the [Claude Console](https://platform.claude.com/), add credits, and create an API key ([how](https://platform.claude.com/docs/en/get-api-key)). Keep the key somewhere safe for step 3, and never put it in this repository.
 2. **Monthly spend limit.** On the Console's [Spend limits](https://platform.claude.com/spending/spend-limits) page, select **Set limit** next to **Monthly spend limit** and choose an amount you are comfortable with, for example $20.
-3. **Deploy the Worker.** Create a free [Cloudflare](https://dash.cloudflare.com/sign-up) account. Open the [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) page of the dashboard, select **Create application** and choose **GitHub**. Cloudflare asks to install its GitHub app: allow it access to this repository, then pick the repository from the list. On the page that configures the project:
-   - **Project name:** `ask-abhidhamma` (it must match `name` in `wrangler.toml`, or the build fails)
-   - **Branch:** `master` (not `main`)
-   - **Root directory:** `ask/worker` (look under **Advanced settings** if you don't see it)
-   - Leave the build command empty and keep the deploy command `npx wrangler deploy`.
+3. **Deploy the Worker.** Create a free [Cloudflare](https://dash.cloudflare.com/sign-up) account. Open the [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) page of the dashboard, select **Create application** and choose **GitHub**. Cloudflare asks to install its GitHub app: allow it access to this repository, then pick the repository from the list. Name the project `ask-abhidhamma` (it must match `name` in `wrangler.toml`, or the build fails) and deploy it. Cloudflare builds from the repository's default branch, `master`.
 
-   Select **Save and Deploy** (or **Deploy**). When it has finished, note the Worker's address, which looks like `https://ask-abhidhamma.<your-subdomain>.workers.dev`.
-4. **Add the key.** Open the Worker, go to **Settings**, then **Variables and Secrets**, select **Add**, choose the type **Secret**, name it `ANTHROPIC_API_KEY`, paste the key as its value, and select **Deploy**.
+   The setup screen may not ask where the Worker is in the repository. Cloudflare then serves the `ask` folder as a plain website, and the Worker's address shows a copy of the Ask page. To point it at the Worker, open it, go to **Settings**, then **Build**, edit the build configuration and set:
+   - **Root directory:** `ask/worker`
+   - **Build command:** empty
+   - **Deploy command:** `npx wrangler deploy`
+
+   Save, then build again: on the **Deployments** tab, select **View Build History**, then the **…** next to the latest build, and **Retry build**. When it is right, the Worker's address shows "This is the answer server for Ask Abhidhamma in Daily Life." Note the address, which looks like `https://ask-abhidhamma.<your-subdomain>.workers.dev`.
+4. **Add the key.** Open the Worker and go to **Settings**. In the **Variables and Secrets** section, select **Add**, choose the type **Secret**, name it `ANTHROPIC_API_KEY`, paste the key as its value, and select **Deploy**. Don't use **Build variables and secrets** under **Build**: the Worker can't read keys put there. That form ends with **Save** instead of **Deploy**, which is how to tell the two apart.
 5. **Connect the page.** In `ask/index.html`, put the Worker's address in this line near the top and commit it (GitHub's web editor is fine):
 
    ```html
@@ -86,7 +87,8 @@ To write an answer, the visitor's question and the matching passages go to Anthr
 
 The Worker's logs are in the Cloudflare dashboard, on the Worker's **Observability** tab.
 
-- **"Answers are not available right now."** The key is missing or wrong, the model name is wrong, or the monthly spend limit you set has been reached. The logs say which.
+- **The Worker's address shows the Ask page itself.** Cloudflare deployed the `ask` folder as a website. Set the root directory as in step 3 and build again.
+- **"Answers are not available right now."** The key is missing or wrong, the model name is wrong, or the monthly spend limit you set has been reached. The logs say which. If they say the secret is not set, check that the key is under **Variables and Secrets**, not **Build variables and secrets** (step 4).
 - **"Answers are paused because this site's monthly budget for Claude has been used."** The account has run out of credits, or reached its tier's monthly cap.
 - **"Today's answers have all been used."** `PER_DAY` was reached. Answers return after midnight UTC.
 - **"The book's text was just updated."** After you rebuild the book with `node ask/build.js` and push, pages opened before the update ask visitors to reload. The Worker picks up the new text by itself within ten minutes.
