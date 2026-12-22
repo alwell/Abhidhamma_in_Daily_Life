@@ -16,13 +16,13 @@ All of this happens in the browser, and takes about 15 minutes.
 
 1. **Anthropic API key.** Sign in to the [Claude Console](https://platform.claude.com/), add credits, and create an API key ([how](https://platform.claude.com/docs/en/get-api-key)). Keep the key somewhere safe for step 3, and never put it in this repository.
 2. **Monthly spend limit.** On the Console's [Spend limits](https://platform.claude.com/spending/spend-limits) page, select **Set limit** next to **Monthly spend limit** and choose an amount you are comfortable with, for example $20.
-3. **Deploy the Worker.** Create a free [Cloudflare](https://dash.cloudflare.com/sign-up) account. In the dashboard, go to **Workers & Pages**, select **Create application**, choose **GitHub**, connect your GitHub account and pick this repository. On the **Configure your project** page:
+3. **Deploy the Worker.** Create a free [Cloudflare](https://dash.cloudflare.com/sign-up) account. Open the [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) page of the dashboard, select **Create application** and choose **GitHub**. Cloudflare asks to install its GitHub app: allow it access to this repository, then pick the repository from the list. On the page that configures the project:
    - **Project name:** `ask-abhidhamma` (it must match `name` in `wrangler.toml`, or the build fails)
    - **Branch:** `master` (not `main`)
    - **Root directory:** `ask/worker` (look under **Advanced settings** if you don't see it)
    - Leave the build command empty and keep the deploy command `npx wrangler deploy`.
 
-   Select **Save and Deploy**. When it has finished, note the Worker's address, which looks like `https://ask-abhidhamma.<your-subdomain>.workers.dev`.
+   Select **Save and Deploy** (or **Deploy**). When it has finished, note the Worker's address, which looks like `https://ask-abhidhamma.<your-subdomain>.workers.dev`.
 4. **Add the key.** Open the Worker, go to **Settings**, then **Variables and Secrets**, select **Add**, choose the type **Secret**, name it `ANTHROPIC_API_KEY`, paste the key as its value, and select **Deploy**.
 5. **Connect the page.** In `ask/index.html`, put the Worker's address in this line near the top and commit it (GitHub's web editor is fine):
 
